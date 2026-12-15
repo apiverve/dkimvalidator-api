@@ -59,13 +59,15 @@ class DkimvalidatorData {
   String? selector;
   String? host;
   String? dkimHost;
-  dynamic cnameTarget;
+  String? cnameTarget;
   bool? hasDkimRecord;
   String? dkimRecord;
   num? dkimRecordsCount;
   String? keyType;
   List<DkimvalidatorDataIssuesFoundItem>? issuesFound;
   bool? valid;
+  List<dynamic>? revokedSelectors;
+  bool? revoked;
   num? keyBits;
   bool? isTestMode;
   num? riskScore;
@@ -82,6 +84,8 @@ class DkimvalidatorData {
     this.keyType,
     this.issuesFound,
     this.valid,
+    this.revokedSelectors,
+    this.revoked,
     this.keyBits,
     this.isTestMode,
     this.riskScore,
@@ -99,6 +103,8 @@ class DkimvalidatorData {
       keyType: json['key_type'],
       issuesFound: (json['issues_found'] as List?)?.map((e) => DkimvalidatorDataIssuesFoundItem.fromJson(e)).toList(),
       valid: json['valid'],
+      revokedSelectors: (json['revoked_selectors'] as List?)?.cast<dynamic>(),
+      revoked: json['revoked'],
       keyBits: json['key_bits'],
       isTestMode: json['is_test_mode'],
       riskScore: json['risk_score'],

@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_dkimvalidator: ^1.2.7
+  apiverve_dkimvalidator: ^1.2.8
 ```
 
 Then run:
@@ -56,7 +56,7 @@ void main() async {
     "selector": "s1",
     "host": "github.com",
     "dkim_host": "s1._domainkey.github.com",
-    "cname_target": null,
+    "cname_target": "s1.domainkey.u51742174.wl175.sendgrid.net",
     "has_dkim_record": true,
     "dkim_record": "k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyn3fMCVpb7ryIRKOGXhXVGYmsWUitNlSckqGHOwNFZgFadplOrD+Qzf1XQkP7MH/VB/97DsAAJGtEXW1Uq71Hjnfr/DuBN/YfjF/gU70qEFb7q1sdIiNtjFL2TkOpoW+X/bhhPNheW/fYwyFb6ZHFM6LTgXyuimWRHTOUP3VjZzhNVda79nt+2WZYbS4l8HdMgWpTNHjpVw5PtXESA9KBg/evSRk5fIaXIX5eRXW3baoV9yVzD8O29/IL/DiSk+yNvaO0EHL5c4yGuZJhGzvpiznb2IDVdemJK4Dqzdy5FTN/SGYZhAEr7MguG3Z314hMS2scgMsOMgB64uj/6+6UwIDAQAB",
     "dkim_records_count": 1,
@@ -74,6 +74,8 @@ void main() async {
       }
     ],
     "valid": true,
+    "revoked_selectors": [],
+    "revoked": false,
     "key_bits": 2048,
     "is_test_mode": false,
     "risk_score": 0,
