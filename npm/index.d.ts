@@ -28,13 +28,15 @@ declare module '@apiverve/dkimvalidator' {
       selector:         null | string;
       host:             null | string;
       dkimHost:         null | string;
-      cnameTarget:      null;
+      cnameTarget:      null | string;
       hasDKIMRecord:    boolean | null;
       dkimRecord:       null | string;
       dkimRecordsCount: number | null;
       keyType:          null | string;
       issuesFound:      IssuesFound[];
       valid:            boolean | null;
+      revokedSelectors: any[];
+      revoked:          boolean | null;
       keyBits:          number | null;
       isTestMode:       boolean | null;
       riskScore:        number | null;
