@@ -42,7 +42,7 @@ namespace APIVerve.API.DKIMValidator
         public string DkimHost { get; set; }
 
         [JsonProperty("cname_target")]
-        public object CnameTarget { get; set; }
+        public string CnameTarget { get; set; }
 
         [JsonProperty("has_dkim_record")]
         public bool? HasDkimRecord { get; set; }
@@ -61,6 +61,12 @@ namespace APIVerve.API.DKIMValidator
 
         [JsonProperty("valid")]
         public bool? Valid { get; set; }
+
+        [JsonProperty("revoked_selectors")]
+        public object[] RevokedSelectors { get; set; }
+
+        [JsonProperty("revoked")]
+        public bool? Revoked { get; set; }
 
         [JsonProperty("key_bits")]
         public long? KeyBits { get; set; }
